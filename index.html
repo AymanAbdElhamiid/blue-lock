@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Blue Lock Academy</title>
+<style>
+:root{--bg:#0b0f14;--card:#141b24;--line:#1f2a37;--text:#e8eef5;--muted:#8a9ab0;--accent:#3ddc97;--gold:#f5c542;--red:#ff6b6b;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;padding-bottom:env(safe-area-inset-bottom,0px)}
+.wrap{max-width:1000px;margin:auto;padding:0 16px}
+header{position:sticky;top:0;z-index:10;background:rgba(11,15,20,.95);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.bar{display:flex;justify-content:space-between;align-items:center;height:60px;gap:10px}
+.logo{color:var(--accent);font-weight:900;white-space:nowrap}
+nav{display:flex;gap:14px;overflow-x:auto;font-size:.92rem;scrollbar-width:none}
+nav a{color:var(--muted);text-decoration:none;white-space:nowrap}
+section{padding:52px 0;border-bottom:1px solid var(--line);scroll-margin-top:70px}
+h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.2;margin:14px 0 12px;font-weight:900}
+h2{font-size:1.6rem;margin-bottom:8px;font-weight:900}
+h3{margin:8px 0 6px}
+.muted{color:var(--muted)}
+.btn{display:inline-block;padding:12px 20px;border-radius:10px;border:0;background:var(--accent);color:#052015;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;min-height:44px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn.bad{background:var(--red);color:#2a0606}
+.btn.sm{padding:6px 12px;min-height:34px;font-size:.85rem}
+.btn.gold{background:var(--gold);color:#1a1400}
+.grid{display:grid;gap:14px;grid-template-columns:1fr}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#0e141b;color:var(--text);cursor:pointer;font:inherit;font-size:.9rem;text-align:center;min-width:110px}
+.chip.on{border-color:var(--accent);color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.chip:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+form{display:grid;gap:12px}
+label{display:grid;gap:5px;font-size:.92rem;color:var(--muted)}
+input,select,textarea{width:100%;padding:12px;border-radius:9px;border:1px solid var(--line);background:#0e141b;color:var(--text);font:inherit;font-size:16px;min-height:46px}
+textarea{min-height:100px}
+.check{display:flex;gap:10px;align-items:flex-start}
+.check input{width:20px;min-width:20px;height:20px;margin-top:4px;accent-color:var(--accent)}
+.note{padding:14px;border-radius:10px;background:rgba(61,220,151,.1);border:1px solid rgba(61,220,151,.3);display:none}
+.pay{background:rgba(245,197,66,.08);border:1px solid rgba(245,197,66,.3);border-radius:10px;padding:12px;margin-top:10px;font-size:.93rem}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.8rem;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.pill.ok{color:var(--accent);border-color:var(--accent)}
+.pill.no{color:var(--red);border-color:var(--red)}
+.pill.wait{color:var(--gold);border-color:var(--gold)}
+.row{display:grid;gap:8px;padding:14px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:var(--card)}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.filters select{max-width:240px}
+.fc{text-align:center;background:linear-gradient(160deg,#f7d56b,#c98d1a 55%,#7a5210);color:#1a1200;border-radius:16px;max-width:260px;margin:auto;padding:18px}
+details{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card);margin-bottom:10px}
+summary{cursor:pointer;font-weight:700}
+details p{margin-top:8px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.stat b{display:block;font-size:1.3rem;color:var(--gold)}
+.bar2{height:10px;background:#0e141b;border-radius:99px;overflow:hidden;margin-top:6px}
+.bar2 i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:14px;scrollbar-width:none}
+.tabs button{white-space:nowrap}
+.tabs button.on{background:var(--accent);color:#052015}
+.wa{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom,0px));left:16px;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;font-size:1.6rem;text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.4);z-index:40}
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.js .rv.in{opacity:1;transform:none}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;z-index:50;overflow:auto;padding:16px}
+.modal.open{display:block}
+.panel{max-width:900px;margin:auto;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px}
+footer{padding:30px 0 40px;color:var(--muted);font-size:.9rem}
+@media(min-width:700px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .stats{grid-template-columns:repeat(5,1fr)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+}
+@media(prefers-reduced-motion:reduce){.rv{transition:none;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <div class="logo">⚽ Blue Lock</div>
+    <nav>
+      <a href="#groups">الفئات</a><a href="#schedule">الجدول</a><a href="#plans">الباقات</a>
+      <a href="#book">احجز</a><a href="#status">تابع طلبك</a><a href="#faq">الأسئلة</a>
+      <a href="#" id="openAdmin">الإدارة</a>
+    </nav>
+  </div>
+</header>
+
+<section>
+  <div class="wrap rv">
+    <span class="pill">أكاديمية كورة للكبار 25 – 70 سنة</span>
+    <h1>الكورة مش للشباب بس.<br>ارجع تلعب بجد ومنظم</h1>
+    <p class="muted">اختار فئتك، وشوف الجدول، واحجز مكانك في دقيقتين. تمرين منظم، ومدربين، ومجتمع بيحب الكورة زيك.</p>
+    <div class="acts" style="margin-top:18px"><a class="btn" href="#book">احجز جلسة تجريبية</a><a class="btn ghost" href="#schedule">شوف الجدول</a></div>
+  </div>
+</section>
+
+<section id="groups"><div class="wrap rv"><h2>الفئات</h2><p class="muted" style="margin-bottom:16px">كل فئة ليها أيام ومعاد ثابت وعدد أماكن محدود.</p><div class="grid" id="groupCards"><div class="box"><span class="pill">25 – 35 سنة</span><h3>الفئة الذهبية</h3><p class="muted">تدريب عالي الشدة، ومباراة خماسي وسباعي أسبوعياً</p><p class="muted" style="margin-top:8px;font-size:.9rem">الأحد و الثلاثاء و الخميس · 20:00</p></div><div class="box"><span class="pill">36 – 50 سنة</span><h3>الخبرة والذكاء</h3><p class="muted">توازن بين الشدة والتعافي، وتركيز على التمرير والتمركز</p><p class="muted" style="margin-top:8px;font-size:.9rem">الاثنين و الأربعاء · 19:00</p></div><div class="box"><span class="pill">51 – 70 سنة</span><h3>الكورة للكل</h3><p class="muted">تمارين آمنة ومناسبة للسن، هدفها الحركة والصحة والأصحاب</p><p class="muted" style="margin-top:8px;font-size:.9rem">الثلاثاء و السبت · 10:00</p></div></div></div></section>
+
+<section id="schedule"><div class="wrap rv"><h2>الجدول الأسبوعي</h2><p class="muted" style="margin-bottom:14px">مواعيد التمرين لكل فئة في الأسبوع.</p><div id="sched"><div class="row" style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>السبت</b><span class="muted">الكورة للكل · 10:00</span></div><div class="row" style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>الأحد</b><span class="muted">الفئة الذهبية · 20:00</span></div><div class="row" style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>الاثنين</b><span class="muted">الخبرة والذكاء · 19:00</span></div><div class="row" style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>الثلاثاء</b><span class="muted">الفئة الذهبية · 20:00 | الكورة للكل · 10:00</span></div><div class="row" style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>الأربعاء</b><span class="muted">الخبرة والذكاء · 19:00</span></div><div class="row" style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>الخميس</b><span class="muted">الفئة الذهبية · 20:00</span></div><div class="row" style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>الجمعة</b><span class="muted">راحة</span></div></div></div></section>
+
+<section id="plans"><div class="wrap rv"><h2>الباقات</h2><p class="muted" style="margin-bottom:16px">كل ما تشترك لفترة أطول، توفر أكتر.</p><div class="grid" id="plansGrid"><div class="box"><h3>شهري</h3><div style="font-size:1.8rem;font-weight:900;color:var(--gold)">800 ج.م</div><p class="muted">شهر</p></div><div class="box"><h3>ربع سنوي</h3><div style="font-size:1.8rem;font-weight:900;color:var(--gold)">2160 ج.م</div><p class="muted">3 شهور</p><span class="pill ok" style="margin-top:8px">خصم 10%</span></div><div class="box"><h3>سنوي</h3><div style="font-size:1.8rem;font-weight:900;color:var(--gold)">8000 ج.م</div><p class="muted">12 شهور</p><span class="pill ok" style="margin-top:8px">وفر شهرين</span></div></div></div></section>
+
+<section id="book">
+  <div class="wrap two rv">
+    <div>
+      <h2>سجل في الأكاديمية</h2>
+      <p class="muted" style="margin:10px 0 8px">١. اختار الفئة</p>
+      <div class="grid" id="pickGroup" style="grid-template-columns:1fr"><button type="button" class="chip" data-g="g1" style="text-align:right;min-width:0"><b>الفئة الذهبية</b> <span class="muted">(25 – 35)</span></button><button type="button" class="chip" data-g="g2" style="text-align:right;min-width:0"><b>الخبرة والذكاء</b> <span class="muted">(36 – 50)</span></button><button type="button" class="chip" data-g="g3" style="text-align:right;min-width:0"><b>الكورة للكل</b> <span class="muted">(51 – 70)</span></button></div>
+      <p class="muted" style="margin:16px 0 8px">٢. اختار تاريخ أول تمرين</p>
+      <div class="chips" id="dateChips"><span class="muted">اختار الفئة الأول</span></div>
+      <p class="muted" style="margin:16px 0 8px">٣. اختار الباقة</p>
+      <div class="chips" id="planChips"><button type="button" class="chip on" data-p="m">شهري<br><small>800 ج.م</small></button><button type="button" class="chip " data-p="q">ربع سنوي<br><small>2160 ج.م</small></button><button type="button" class="chip " data-p="y">سنوي<br><small>8000 ج.م</small></button></div>
+    </div>
+    <div class="box">
+      <form id="regForm">
+        <label>الاسم بالكامل<input name="name" required></label>
+        <label>رقم الواتساب<input name="phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" required></label>
+        <label>السن<input name="age" type="number" min="25" max="70" inputmode="numeric" required></label>
+        <label>المركز<select name="pos"><option>مهاجم</option><option>وسط</option><option>مدافع</option><option>حارس</option><option>مش متأكد</option></select></label>
+        <label>مستواك<select name="level"><option>مبتدئ</option><option>متوسط</option><option>متقدم</option></select></label>
+        <label class="check"><input type="checkbox" name="health" required>أقر إن حالتي الصحية تسمح بممارسة الرياضة، وأوافق على شروط الأكاديمية.</label>
+        <button class="btn" type="submit" id="submitBtn">أكد التسجيل</button>
+        <div class="note" id="okBox"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="reviews"><div class="wrap rv"><h2>آراء اللاعبين</h2><p class="muted" style="margin-bottom:14px">استبدل النصوص دي بتقييمات حقيقية من لاعبينك.</p>
+  <div class="grid">
+    <div class="box"><p>"[تقييم حقيقي من لاعب]"</p><b style="display:block;margin-top:10px">[الاسم]</b></div>
+    <div class="box"><p>"[تقييم حقيقي من لاعب]"</p><b style="display:block;margin-top:10px">[الاسم]</b></div>
+    <div class="box"><p>"[تقييم حقيقي من لاعب]"</p><b style="display:block;margin-top:10px">[الاسم]</b></div>
+  </div>
+</div></section>
+
+<section id="status"><div class="wrap rv">
+  <h2>تابع طلبك</h2>
+  <p class="muted" style="margin-bottom:12px">اكتب رقم الواتساب اللي سجلت بيه</p>
+  <form id="statusForm" style="max-width:460px;grid-template-columns:1fr auto"><input name="phone" placeholder="01xxxxxxxxx" inputmode="tel" required><button class="btn">بحث</button></form>
+  <div id="statusOut" style="margin-top:14px"></div>
+</div></section>
+
+<section id="faq"><div class="wrap rv"><h2>الأسئلة الشائعة</h2><div style="margin-top:14px">
+  <details><summary>إيه اللي أحتاجه أول مرة؟</summary><p>حذاء كورة مناسب، ولبس رياضي، وزجاجة مية. مش لازم تكون لياقتك عالية.</p></details>
+  <details><summary>هل فيه أمان للكبار؟</summary><p>كل تمرين بيبدأ بإحماء، والتمارين بتتعدل حسب السن والمستوى. والإقرار الصحي بيتسجل قبل أول تمرين.</p></details>
+  <details><summary>أقدر أجيب صاحبي؟</summary><p>أيوه، الجلسة التجريبية متاحة للأصحاب.</p></details>
+  <details><summary>إزاي بيتم الدفع؟</summary><p>على InstaPay أو فودافون كاش أو كاش في الأكاديمية، وبعد الدفع بتبعت الإيصال على الواتساب.</p></details>
+  <details><summary>لو عندي ظرف ومش هقدر أكمل؟</summary><p>كلم الإدارة على الواتساب وهنشوف الحل المناسب. الاشتراك بيتجدد بالباقة اللي اخترتها.</p></details>
+</div></div></section>
+
+<section id="card"><div class="wrap two rv">
+  <div>
+    <h2>كارد اللاعب</h2>
+    <p class="muted" style="margin-bottom:12px">كل لاعب ليه كارد بمستواه بيتحدث بعد الاختبارات. اكتب اسمك وشوف الكارد.</p>
+    <label>الاسم<input id="pName" value="أيمن" maxlength="14"></label>
+  </div>
+  <div class="fc">
+    <div style="font-size:2.4rem;font-weight:900;text-align:right">73</div>
+    <div style="font-size:3.5rem">🧑</div>
+    <div id="cName" style="font-weight:800;font-size:1.2rem;border-top:1px solid rgba(0,0,0,.25);padding-top:6px">أيمن</div>
+    <div style="font-size:.85rem;margin-top:6px">سرعة 70 · تمرير 78 · تحمل 68 · تسديد 72 · مراوغة 71 · دفاع 66 · تعافي 74</div>
+  </div>
+</div></section>
+
+<footer>
+  <div class="wrap">Blue Lock Academy · واتساب: 0000000000 · العنوان: [العنوان هنا]<br>© 2026 جميع الحقوق محفوظة</div>
+</footer>
+
+<a class="wa" href="https://wa.me/200000000000" target="_blank" rel="noopener" aria-label="واتساب">💬</a>
+
+<div class="modal" id="adm"><div class="panel">
+  <div id="loginView">
+    <h2>دخول الإدارة</h2>
+    <form id="loginForm" style="margin-top:12px">
+      <label>كلمة السر<input type="password" name="pw" required></label>
+      <div class="acts"><button class="btn">دخول</button><button type="button" class="btn ghost closeBtn">إغلاق</button></div>
+    </form>
+  </div>
+  <div id="adminView" hidden>
+    <div class="head"><h2>لوحة الإدارة</h2><button class="btn sm ghost closeBtn">إغلاق</button></div>
+    <div class="tabs" style="margin-top:12px">
+      <button class="btn sm ghost on" data-t="req">الطلبات</button>
+      <button class="btn sm ghost" data-t="pl">اللاعبين</button>
+      <button class="btn sm ghost" data-t="att">الحضور</button>
+      <button class="btn sm ghost" data-t="pay">التجديدات</button>
+      <button class="btn sm ghost" data-t="st">الإحصائيات</button>
+      <button class="btn sm ghost" data-t="ex">المصروفات</button>
+      <button class="btn sm ghost" data-t="ann">إعلان</button>
+    </div>
+
+    <div class="tp" id="t-req">
+      <div class="stats" id="stats"></div>
+      <div class="filters">
+        <select id="fStatus"><option value="all">كل الطلبات</option><option value="new">بانتظار الدفع أو الموافقة</option><option value="approved">مقبولين</option><option value="waitlist">قائمة الانتظار</option><option value="rejected">مرفوضين</option></select>
+        <select id="fGroup"></select>
+        <button class="btn sm ghost" id="csvBtn">تصدير CSV</button>
+      </div>
+      <div id="list"></div>
+    </div>
+
+    <div class="tp" id="t-pl" hidden><div id="plList"></div></div>
+
+    <div class="tp" id="t-att" hidden>
+      <div class="filters"><input type="date" id="attDate" style="max-width:200px"><select id="attG" style="max-width:240px"></select></div>
+      <div id="attList"></div>
+    </div>
+
+    <div class="tp" id="t-pay" hidden><div id="payList"></div></div>
+
+    <div class="tp" id="t-st" hidden><div id="statsBox"></div></div>
+
+    <div class="tp" id="t-ex" hidden>
+      <form id="exForm" style="max-width:520px;grid-template-columns:1fr 1fr">
+        <label style="grid-column:1/-1">البند<input name="n" placeholder="مثلاً: إيجار الملعب" required></label>
+        <label>المبلغ<input name="a" type="number" min="0" required></label>
+        <label>التاريخ<input name="d" type="date" required></label>
+        <button class="btn" style="grid-column:1/-1">أضف مصروف</button>
+      </form>
+      <div id="exList" style="margin-top:16px"></div>
+    </div>
+
+    <div class="tp" id="t-ann" hidden>
+      <form id="annForm" style="max-width:620px">
+        <label>الفئة<select id="annG"></select></label>
+        <label>نص الرسالة<textarea id="annText" placeholder="مثلاً: تمرين الخميس اتأجل لساعة بعد"></textarea></label>
+        <button class="btn" type="button" id="annBtn">جهز الرسايل</button>
+      </form>
+      <div id="annOut" style="margin-top:14px"></div>
+    </div>
+  </div>
+</div></div>
+
+<script>
+const G={
+  g1:{n:'الفئة الذهبية',a:'25 – 35',d:[0,2,4],t:'20:00',c:14,desc:'تدريب عالي الشدة، ومباراة خماسي وسباعي أسبوعياً'},
+  g2:{n:'الخبرة والذكاء',a:'36 – 50',d:[1,3],t:'19:00',c:14,desc:'توازن بين الشدة والتعافي، وتركيز على التمرير والتمركز'},
+  g3:{n:'الكورة للكل',a:'51 – 70',d:[2,6],t:'10:00',c:12,desc:'تمارين آمنة ومناسبة للسن، هدفها الحركة والصحة والأصحاب'}
+};
+const PLANS={m:{n:'شهري',mo:1,p:800},q:{n:'ربع سنوي',mo:3,p:2160,off:'خصم 10%'},y:{n:'سنوي',mo:12,p:8000,off:'وفر شهرين'}};
+const DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const ADMIN_PW='change-me';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const today=()=>iso(new Date());
+const addMonths=(from,mo)=>{const d=new Date(from+'T00:00:00');d.setMonth(d.getMonth()+mo);return iso(d);};
+const later=(a,b)=>(a>b?a:b);
+const waLink=(phone,text)=>`https://wa.me/2${phone}?text=${encodeURIComponent(text)}`;
+let S=JSON.parse(localStorage.getItem('bl_v3')||'null')||{reqs:JSON.parse(localStorage.getItem('bl_reqs')||'[]'),att:{},exp:[],pays:[]};
+const persist=()=>localStorage.setItem('bl_v3',JSON.stringify(S));
+let sel={g:null,date:null,p:'m'};
+
+const seats=(g,date)=>S.reqs.filter(r=>r.g===g&&r.date===date&&(r.status==='new'||r.status==='approved')).length;
+const attRate=code=>{let t=0,p=0;Object.values(S.att).forEach(m=>{if(m[code]!==undefined){t++;p+=m[code];}});return t?Math.round(p/t*100):null;};
+function sessions(g){
+  const out=[],d=new Date();d.setHours(0,0,0,0);
+  for(let i=1;i<=28&&out.length<8;i++){const x=new Date(d);x.setDate(d.getDate()+i);if(G[g].d.includes(x.getDay()))out.push(iso(x));}
+  return out;
+}
+function badge(r){
+  if(r.status==='approved')return '<span class="pill ok">مقبول ✅</span>';
+  if(r.status==='rejected')return '<span class="pill no">مرفوض</span>';
+  if(r.status==='waitlist')return '<span class="pill wait">قائمة الانتظار</span>';
+  return r.paid?'<span class="pill wait">تم الدفع – بانتظار الموافقة</span>':'<span class="pill wait">بانتظار الدفع</span>';
+}
+
+$('#groupCards').innerHTML=Object.values(G).map(v=>`<div class="box"><span class="pill">${esc(v.a)} سنة</span><h3>${esc(v.n)}</h3><p class="muted">${esc(v.desc)}</p><p class="muted" style="margin-top:8px;font-size:.9rem">${v.d.map(i=>DAYS[i]).join(' و ')} · ${esc(v.t)}</p></div>`).join('');
+$('#sched').innerHTML=[6,0,1,2,3,4,5].map(d=>{
+  const gs=Object.values(G).filter(v=>v.d.includes(d));
+  return `<div class="row" style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${DAYS[d]}</b><span class="muted">${gs.length?gs.map(v=>esc(v.n)+' · '+esc(v.t)).join(' | '):'راحة'}</span></div>`;
+}).join('');
+$('#plansGrid').innerHTML=Object.values(PLANS).map(v=>`<div class="box"><h3>${esc(v.n)}</h3><div style="font-size:1.8rem;font-weight:900;color:var(--gold)">${v.p} ج.م</div><p class="muted">${v.mo===1?'شهر':v.mo+' شهور'}</p>${v.off?`<span class="pill ok" style="margin-top:8px">${esc(v.off)}</span>`:''}</div>`).join('');
+
+function renderGroups(){
+  $('#pickGroup').innerHTML=Object.entries(G).map(([k,v])=>`<button type="button" class="chip ${sel.g===k?'on':''}" data-g="${k}" style="text-align:right;min-width:0"><b>${esc(v.n)}</b> <span class="muted">(${esc(v.a)})</span></button>`).join('');
+}
+function renderDates(){
+  const box=$('#dateChips');
+  if(!sel.g){box.innerHTML='<span class="muted">اختار الفئة الأول</span>';return;}
+  const list=sessions(sel.g);
+  box.innerHTML=list.map(d=>{
+    const left=G[sel.g].c-seats(sel.g,d),dt=new Date(d+'T00:00:00');
+    return `<button type="button" class="chip ${sel.date===d?'on':''}" data-d="${d}">${DAYS[dt.getDay()]} ${esc(d.slice(5))}<br><small>${left>0?'متبقي '+left:'قائمة انتظار'}</small></button>`;
+  }).join('');
+}
+function renderPlans(){
+  $('#planChips').innerHTML=Object.entries(PLANS).map(([k,v])=>`<button type="button" class="chip ${sel.p===k?'on':''}" data-p="${k}">${esc(v.n)}<br><small>${v.p} ج.م</small></button>`).join('');
+}
+$('#pickGroup').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;sel.g=b.dataset.g;sel.date=null;renderGroups();renderDates();};
+$('#dateChips').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;sel.date=b.dataset.d;renderDates();};
+$('#planChips').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;sel.p=b.dataset.p;renderPlans();};
+
+$('#regForm').onsubmit=e=>{
+  e.preventDefault();
+  const f=e.target,v=Object.fromEntries(new FormData(f));
+  if(!sel.g||!sel.date){alert('اختار الفئة والتاريخ الأول');return;}
+  if(!/^01[0125]\d{8}$/.test(v.phone)){alert('اكتب رقم موبايل مصري صحيح');return;}
+  if(+v.age<25||+v.age>70){alert('الأكاديمية للسن من 25 لـ 70');return;}
+  if(S.reqs.some(r=>r.phone===v.phone&&r.g===sel.g&&r.date===sel.date&&r.status!=='rejected')){alert('انت مسجل قبل كده في نفس الفئة والتاريخ');return;}
+  const full=seats(sel.g,sel.date)>=G[sel.g].c;
+  const code='BL'+Date.now().toString(36).toUpperCase().slice(-5);
+  S.reqs.push({code,name:v.name,phone:v.phone,age:+v.age,pos:v.pos,level:v.level,plan:sel.p,g:sel.g,date:sel.date,status:full?'waitlist':'new',paid:false,created:Date.now()});
+  persist();
+  const ok=$('#okBox');ok.style.display='block';
+  ok.innerHTML=full
+    ?`التمرين ده اتملى، ضفناك في قائمة الانتظار ✅ كود طلبك: <b>${esc(code)}</b>. هنبلغك أول ما يفضى مكان.`
+    :`تم استلام طلبك ✅ كود طلبك: <b>${esc(code)}</b><div class="pay">لتأكيد مكانك ادفع ${PLANS[sel.p].p} ج.م على InstaPay: <b>[رقم InstaPay]</b>، وابعت الإيصال مع كود الطلب على الواتساب.</div>`;
+  f.reset();sel={g:null,date:null,p:'m'};renderGroups();renderDates();renderPlans();
+};
+$('#statusForm').onsubmit=e=>{
+  e.preventDefault();
+  const p=new FormData(e.target).get('phone');
+  const mine=S.reqs.filter(r=>r.phone===p);
+  $('#statusOut').innerHTML=mine.length?mine.map(r=>`<div class="row"><b>${esc(r.code)} · ${esc(G[r.g].n)} · ${esc(PLANS[r.plan||'m'].n)}</b><span class="muted">${esc(r.date)}</span>${badge(r)}${r.status==='approved'&&r.paidUntil?`<span class="muted">الاشتراك لحد ${esc(r.paidUntil)}</span>`:''}</div>`).join(''):'<p class="muted">مفيش طلب بالرقم ده</p>';
+};
+$('#pName').addEventListener('input',e=>{$('#cName').textContent=e.target.value.trim()||'اسمك';});
+
+document.documentElement.classList.add('js');
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}),{threshold:.1});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+}else{
+  document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));
+}
+
+// ---------- Admin ----------
+$('#openAdmin').onclick=e=>{e.preventDefault();$('#adm').classList.add('open');};
+document.querySelectorAll('.closeBtn').forEach(b=>b.onclick=()=>$('#adm').classList.remove('open'));
+$('#loginForm').onsubmit=e=>{
+  e.preventDefault();
+  if(new FormData(e.target).get('pw')!==ADMIN_PW){alert('كلمة السر غلط');return;}
+  $('#loginView').hidden=true;$('#adminView').hidden=false;
+  const opts='<option value="all">كل الفئات</option>'+Object.entries(G).map(([k,v])=>`<option value="${k}">${esc(v.n)}</option>`).join('');
+  $('#fGroup').innerHTML=opts;
+  $('#attG').innerHTML=Object.entries(G).map(([k,v])=>`<option value="${k}">${esc(v.n)}</option>`).join('');
+  $('#annG').innerHTML='<option value="all">كل الفئات</option>'+Object.entries(G).map(([k,v])=>`<option value="${k}">${esc(v.n)}</option>`).join('');
+  $('#attDate').value=today();
+  tab('req');
+};
+function tab(t){
+  document.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  document.querySelectorAll('.tp').forEach(p=>p.hidden=p.id!=='t-'+t);
+  ({req:renderReq,pl:renderPl,att:renderAtt,pay:renderPay,st:renderSt,ex:renderEx,ann:()=>{}})[t]();
+}
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+
+function renderReq(){
+  const n=s=>S.reqs.filter(r=>r.status===s).length;
+  $('#stats').innerHTML=[['كل الطلبات',S.reqs.length],['بانتظار الدفع',S.reqs.filter(r=>r.status==='new'&&!r.paid).length],['دفعوا وبانتظار الموافقة',S.reqs.filter(r=>r.status==='new'&&r.paid).length],['مقبولين',n('approved')],['قائمة الانتظار',n('waitlist')]]
+    .map(([a,b])=>`<div class="stat"><b>${b}</b><small class="muted">${a}</small></div>`).join('');
+  const fs=$('#fStatus').value,fg=$('#fGroup').value;
+  const list=S.reqs.filter(r=>(fs==='all'||r.status===fs)&&(fg==='all'||r.g===fg)).sort((a,b)=>b.created-a.created);
+  $('#list').innerHTML=list.length?list.map(r=>{
+    const c=esc(r.code);
+    let acts='';
+    if(r.status==='new')acts=`<button class="btn sm ghost" data-a="paid" data-c="${c}">${r.paid?'إلغاء تأكيد الدفع':'تأكيد استلام الدفع'}</button><button class="btn sm" data-a="ok" data-c="${c}" ${r.paid?'':'disabled'}>قبول</button><button class="btn sm bad" data-a="no" data-c="${c}">رفض</button>`;
+    if(r.status==='waitlist')acts=`<button class="btn sm gold" data-a="promo" data-c="${c}">نقل للتسجيل</button><button class="btn sm bad" data-a="no" data-c="${c}">حذف</button>`;
+    return `<div class="row"><div class="head"><b>${esc(r.name)} · ${esc(r.age)} سنة</b>${badge(r)}</div>
+      <div class="muted" style="font-size:.9rem">${c} · ${esc(G[r.g].n)} · ${esc(r.date)} · ${esc(PLANS[r.plan||'m'].n)} · ${esc(r.pos)} · ${esc(r.phone)}</div>
+      <div class="acts">${acts}<a class="btn sm ghost" target="_blank" rel="noopener" href="${waLink(r.phone,'أهلاً '+r.name+'، بخصوص طلبك في Blue Lock ('+r.code+')')}">واتساب</a></div></div>`;
+  }).join(''):'<p class="muted">مفيش طلبات</p>';
+}
+$('#fStatus').onchange=renderReq;$('#fGroup').onchange=renderReq;
+$('#list').onclick=e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;
+  const r=S.reqs.find(x=>x.code===b.dataset.c);if(!r)return;
+  const a=b.dataset.a;
+  if(a==='paid')r.paid=!r.paid;
+  if(a==='ok'&&r.paid){r.status='approved';r.paidUntil=addMonths(today(),PLANS[r.plan||'m'].mo);S.pays.push({code:r.code,amt:PLANS[r.plan||'m'].p,d:today(),t:'جديد'});}
+  if(a==='promo'&&seats(r.g,r.date)<G[r.g].c)r.status='new';
+  if(a==='no'&&confirm('تأكيد الرفض / الحذف؟'))r.status='rejected';
+  persist();renderReq();
+};
+$('#csvBtn').onclick=()=>{
+  const rows=[['code','name','phone','age','pos','level','group','date','plan','status','paid','paidUntil']]
+    .concat(S.reqs.map(r=>[r.code,r.name,r.phone,r.age,r.pos,r.level,G[r.g].n,r.date,PLANS[r.plan||'m'].n,r.status,r.paid?'yes':'no',r.paidUntil||'']));
+  const csv='\uFEFF'+rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='blue-lock-players.csv';a.click();
+};
+
+function renderPl(){
+  const list=S.reqs.filter(r=>r.status==='approved').sort((a,b)=>(a.paidUntil||'').localeCompare(b.paidUntil||''));
+  $('#plList').innerHTML=list.length?list.map(r=>{
+    const rate=attRate(r.code);
+    return `<div class="row"><div class="head"><b>${esc(r.name)}</b><span class="pill">${esc(G[r.g].n)}</span></div>
+      <div class="muted" style="font-size:.9rem">الاشتراك لحد: ${esc(r.paidUntil||'-')} · الحضور: ${rate===null?'لسه مفيش':rate+'%'} · ${esc(r.phone)}</div>
+      <div class="acts"><button class="btn sm gold" data-renew="${esc(r.code)}">تجديد (بعد الدفع)</button><a class="btn sm ghost" target="_blank" rel="noopener" href="${waLink(r.phone,'أهلاً '+r.name+'، ')}">واتساب</a></div></div>`;
+  }).join(''):'<p class="muted">مفيش لاعبين مقبولين لسه</p>';
+}
+function renew(code){
+  const r=S.reqs.find(x=>x.code===code);if(!r)return;
+  if(!confirm('تأكد إن الدفع اتسلم، وتجديد الاشتراك؟'))return;
+  const base=later(today(),r.paidUntil||today());
+  r.paidUntil=addMonths(base,PLANS[r.plan||'m'].mo);
+  S.pays.push({code:r.code,amt:PLANS[r.plan||'m'].p,d:today(),t:'تجديد'});
+  persist();tab(document.querySelector('[data-t].on').dataset.t);
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-renew]');if(b)renew(b.dataset.renew);});
+
+function renderAtt(){
+  const g=$('#attG').value,d=$('#attDate').value||today(),key=d+'|'+g;
+  const marks=S.att[key]||{};
+  const players=S.reqs.filter(r=>r.status==='approved'&&r.g===g);
+  $('#attList').innerHTML=players.length?players.map(r=>{
+    const m=marks[r.code];
+    return `<div class="row"><div class="head"><b>${esc(r.name)}</b><span class="pill ${m===1?'ok':m===0?'no':''}">${m===1?'حضر':m===0?'غاب':'لم يسجل'}</span></div>
+      <div class="acts"><button class="btn sm" data-att="1" data-c="${esc(r.code)}">حضر</button><button class="btn sm bad" data-att="0" data-c="${esc(r.code)}">غاب</button></div></div>`;
+  }).join(''):'<p class="muted">مفيش لاعبين مقبولين في الفئة دي</p>';
+}
+$('#attDate').onchange=renderAtt;$('#attG').onchange=renderAtt;
+$('#attList').onclick=e=>{
+  const b=e.target.closest('[data-att]');if(!b)return;
+  const key=($('#attDate').value||today())+'|'+$('#attG').value;
+  S.att[key]=S.att[key]||{};S.att[key][b.dataset.c]=+b.dataset.att;
+  persist();renderAtt();
+};
+
+function renderPay(){
+  const t=today();
+  const list=S.reqs.filter(r=>r.status==='approved'&&r.paidUntil&&(new Date(r.paidUntil)-new Date(t))/864e5<=7).sort((a,b)=>a.paidUntil.localeCompare(b.paidUntil));
+  $('#payList').innerHTML=list.length?list.map(r=>{
+    const over=r.paidUntil<t;
+    const msg=over?`أهلاً ${r.name}، اشتراكك في Blue Lock خلص بتاريخ ${r.paidUntil}. ابعت الدفع عشان نجدد مكانك.`:`أهلاً ${r.name}، اشتراكك في Blue Lock هينتهي ${r.paidUntil}. ابعت الدفع عشان نكمل.`;
+    return `<div class="row"><div class="head"><b>${esc(r.name)}</b><span class="pill ${over?'no':'wait'}">${over?'متأخر':'قريب'}</span></div>
+      <div class="muted" style="font-size:.9rem">ينتهي: ${esc(r.paidUntil)} · ${esc(r.phone)}</div>
+      <div class="acts"><a class="btn sm ghost" target="_blank" rel="noopener" href="${waLink(r.phone,msg)}">تذكير على واتساب</a><button class="btn sm gold" data-renew="${esc(r.code)}">تم الدفع – جدد</button></div></div>`;
+  }).join(''):'<p class="muted">مفيش اشتراكات متأخرة أو قريبة من الانتهاء</p>';
+}
+
+function renderSt(){
+  const approved=S.reqs.filter(r=>r.status==='approved');
+  const max=Math.max(1,...Object.keys(G).map(k=>approved.filter(r=>r.g===k).length));
+  const groups=Object.entries(G).map(([k,v])=>{const c=approved.filter(r=>r.g===k).length;return `<div style="margin-bottom:12px"><div class="head"><span>${esc(v.n)}</span><b>${c}</b></div><div class="bar2"><i style="width:${c/max*100}%"></i></div></div>`;}).join('');
+  const months={};S.pays.forEach(p=>{const m=p.d.slice(0,7);months[m]=(months[m]||0)+p.amt;});
+  const keys=Object.keys(months).sort().slice(-6);
+  const mmax=Math.max(1,...keys.map(k=>months[k]));
+  const rev=keys.map(k=>`<div style="margin-bottom:10px"><div class="head"><span>${esc(k)}</span><b>${months[k]} ج.م</b></div><div class="bar2"><i style="width:${months[k]/mmax*100}%;background:var(--gold)"></i></div></div>`).join('')||'<p class="muted">لسه مفيش مدفوعات</p>';
+  const totalRev=S.pays.reduce((a,p)=>a+p.amt,0),totalExp=S.exp.reduce((a,e)=>a+e.a,0);
+  let t=0,p=0;Object.values(S.att).forEach(m=>Object.values(m).forEach(v=>{t++;p+=v;}));
+  $('#statsBox').innerHTML=`<div class="stats">
+      <div class="stat"><b>${approved.length}</b><small class="muted">لاعبين مقبولين</small></div>
+      <div class="stat"><b>${totalRev} ج.م</b><small class="muted">إجمالي الإيرادات</small></div>
+      <div class="stat"><b>${totalExp} ج.م</b><small class="muted">إجمالي المصروفات</small></div>
+      <div class="stat"><b>${totalRev-totalExp} ج.م</b><small class="muted">صافي الربح</small></div>
+      <div class="stat"><b>${t?Math.round(p/t*100)+'%':'-'}</b><small class="muted">نسبة الحضور</small></div>
+    </div>
+    <div class="two" style="margin-top:16px"><div class="box"><h3>اللاعبين لكل فئة</h3>${groups}</div><div class="box"><h3>الإيرادات آخر ٦ شهور</h3>${rev}</div></div>`;
+}
+
+function renderEx(){
+  const tot=S.exp.reduce((a,e)=>a+e.a,0);
+  $('#exList').innerHTML=(S.exp.length?S.exp.slice().reverse().map(e=>`<div class="row" style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>${esc(e.n)} · <span class="muted">${esc(e.d)}</span></span><b>${e.a} ج.م</b></div>`).join(''):'<p class="muted">مفيش مصروفات لسه</p>')+`<p style="margin-top:8px">الإجمالي: <b>${tot} ج.م</b></p>`;
+}
+$('#exForm').onsubmit=e=>{
+  e.preventDefault();
+  const v=Object.fromEntries(new FormData(e.target));
+  S.exp.push({n:v.n,a:+v.a,d:v.d});persist();e.target.reset();renderEx();
+};
+$('#annBtn').onclick=()=>{
+  const g=$('#annG').value,text=$('#annText').value.trim();
+  if(!text){alert('اكتب نص الرسالة الأول');return;}
+  const list=S.reqs.filter(r=>r.status==='approved'&&(g==='all'||r.g===g));
+  $('#annOut').innerHTML=list.length?list.map(r=>`<div class="row" style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>${esc(r.name)}</span><a class="btn sm ghost" target="_blank" rel="noopener" href="${waLink(r.phone,text)}">ابعت على واتساب</a></div>`).join(''):'<p class="muted">مفيش لاعبين في الفئة دي</p>';
+};
+
+renderGroups();renderDates();renderPlans();
+</script>
+</body>
+</html>
